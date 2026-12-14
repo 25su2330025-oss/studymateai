@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/types/database";
 
-const protectedRoutes = ["/dashboard", "/subjects", "/study-plan", "/quiz", "/tutor", "/progress", "/profile"];
+const protectedRoutes = ["/dashboard", "/subjects", "/materials", "/study-plan", "/quiz", "/tutor", "/progress", "/profile"];
 const authRoutes = ["/login", "/signup"];
 
 function matchesRoute(pathname: string, routes: string[]) {

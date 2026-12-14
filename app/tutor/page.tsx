@@ -9,7 +9,7 @@ export default function TutorPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [messages, setMessages] = useState<Message[]>([{ role: "tutor", text: "Hi Alex. What are you working through today? I can explain a concept, quiz you, or help you make a plan." }]);
+  const [messages, setMessages] = useState<Message[]>([{ role: "tutor", text: "Hi . What are you working through today? I can explain a concept, quiz you, or help you make a plan." }]);
 
   async function sendMessage() {
     const message = input.trim();

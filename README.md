@@ -22,12 +22,13 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Supabase setup
 
-Phase 2 includes the typed Supabase browser/server clients and the initial database migration.
+The Supabase migrations configure the database and private storage for student study materials.
 
 1. Copy `.env.example` to `.env.local`.
 2. Set `NEXT_PUBLIC_SUPABASE_URL` to the project URL from Supabase Project Settings > API.
 3. Set `NEXT_PUBLIC_SUPABASE_ANON_KEY` to the project publishable/anon key from the same page.
-4. Run `supabase db push` from the project root after linking the local Supabase project, or run `supabase/migrations/202608190001_initial_schema.sql` in the Supabase SQL Editor.
+4. Run `supabase db push` from the project root after linking the local Supabase project, or run both SQL files in `supabase/migrations/` in the Supabase SQL Editor. The study-materials migration creates a private bucket that lets each signed-in student manage only their own uploaded files.
+5. If password recovery redirects are restricted, add `http://localhost:3000/update-password` and your deployed app's `/update-password` URL under Authentication > URL Configuration > Redirect URLs.
 
 Do not commit `.env.local` or service-role keys.
 

@@ -4,7 +4,7 @@ import { ActivityTracker } from "./activity-tracker";
 import { ProfileIdentity } from "./profile-identity";
 import { LogoutButton } from "./logout-button";
 
-export const navItems = [["Dashboard", "/dashboard", "⌂"], ["Subjects", "/subjects", "◈"], ["Study plan", "/study-plan", "▣"], ["AI Quiz", "/quiz", "?"], ["AI Tutor", "/tutor", "✦"], ["Progress", "/progress", "↗"]] as const;
+export const navItems = [["Dashboard", "/dashboard", "⌂"], ["Subjects", "/subjects", "◈"], ["Study materials", "/materials", "▤"], ["Study plan", "/study-plan", "▣"], ["AI Quiz", "/quiz", "?"], ["AI Tutor", "/tutor", "✦"], ["Progress", "/progress", "↗"]] as const;
 
 export function Logo({ compact = false }: { compact?: boolean }) { return <Link href="/" className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-500 text-lg font-bold text-white shadow-lg shadow-blue-500/20">S</span>{!compact && <span className="display-font text-lg font-bold tracking-tight">StudyMate <span className="text-blue-400">AI</span></span>}</Link>; }
 

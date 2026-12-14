@@ -89,5 +89,62 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
 	if (loading) return <main className="grid min-h-screen place-items-center px-5"><p className="muted text-sm">Checking your session...</p></main>;
 
-	return <main className="grid min-h-screen place-items-center px-5 py-12"><div className="w-full max-w-md"><Logo /><div className="panel mt-8 p-7 sm:p-9"><p className="eyebrow">{signup ? "Create your workspace" : "Welcome back"}</p><h1 className="display-font mt-3 text-3xl font-bold">{signup ? "Start learning with intention." : "Pick up where you left off."}</h1><p className="muted mt-3 text-sm leading-6">{signup ? "Build a study rhythm that fits your goals and your calendar." : "Your study plan, progress, and next best action are waiting."}</p><form className="mt-7 space-y-4" onSubmit={handleSubmit}>{signup && <label className="block"><span className="mb-2 block text-sm font-medium text-slate-300">Full name</span><input required value={name} onChange={(event) => setName(event.target.value)} placeholder="Alex Johnson" className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-blue-400" /></label>}<label className="block"><span className="mb-2 block text-sm font-medium text-slate-300">Email address</span><input required type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-blue-400" /></label><label className="block"><span className="mb-2 block text-sm font-medium text-slate-300">Password</span><input required minLength={6} type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="••••••••" className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-blue-400" /></label>{signup && <label className="block"><span className="mb-2 block text-sm font-medium text-slate-300">Confirm password</span><input required minLength={6} type="password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} placeholder="••••••••" className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-blue-400" /></label>}<Button className="w-full">{submitting ? "Please wait..." : signup ? "Create account" : "Log in"} {!submitting && <span>→</span>}</Button>{error && <p role="alert" className="rounded-lg border border-rose-400/20 bg-rose-400/10 p-3 text-sm text-rose-300">{error}</p>}{message && <p className="rounded-lg border border-emerald-400/20 bg-emerald-400/10 p-3 text-sm text-emerald-300">{message}</p>}</form><p className="muted mt-7 text-center text-sm">{signup ? "Already have an account? " : "New to StudyMate? "}<Link className="font-semibold text-blue-300 hover:text-blue-200" href={signup ? "/login" : "/signup"}>{signup ? "Log in" : "Create an account"}</Link></p></div></div></main>;
+	return (
+		<main className="grid min-h-screen place-items-center px-5 py-12">
+			<div className="w-full max-w-md">
+				<Logo />
+				<div className="panel mt-8 p-7 sm:p-9">
+					<p className="eyebrow">{signup ? "Create your workspace" : "Welcome back"}</p>
+					<h1 className="display-font mt-3 text-3xl font-bold">
+						{signup ? "Start learning with intention." : "Pick up where you left off."}
+					</h1>
+					<p className="muted mt-3 text-sm leading-6">
+						{signup ? "Build a study rhythm that fits your goals and your calendar." : "Your study plan, progress, and next best action are waiting."}
+					</p>
+					<form className="mt-7 space-y-4" onSubmit={handleSubmit}>
+						{signup && (
+							<label className="block">
+								<span className="mb-2 block text-sm font-medium text-slate-300">Full name</span>
+								<input required value={name} onChange={(event) => setName(event.target.value)} placeholder="Alex Johnson" className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-blue-400" />
+							</label>
+						)}
+						<label className="block">
+							<span className="mb-2 block text-sm font-medium text-slate-300">Email address</span>
+							<input required type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-blue-400" />
+						</label>
+						<div>
+							<label className="block">
+								<span className="mb-2 block text-sm font-medium text-slate-300">Password</span>
+								<input required minLength={6} type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="••••••••" className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-blue-400" />
+							</label>
+							{!signup && (
+								<div className="mt-2 text-right">
+									<Link className="text-xs font-semibold text-blue-300 hover:text-blue-200" href="/forgot-password">
+										Forgot password?
+									</Link>
+								</div>
+							)}
+						</div>
+						{signup && (
+							<label className="block">
+								<span className="mb-2 block text-sm font-medium text-slate-300">Confirm password</span>
+								<input required minLength={6} type="password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} placeholder="••••••••" className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-blue-400" />
+							</label>
+						)}
+						<Button className="w-full">
+							{submitting ? "Please wait..." : signup ? "Create account" : "Log in"} {!submitting && <span>→</span>}
+						</Button>
+						{error && <p role="alert" className="rounded-lg border border-rose-400/20 bg-rose-400/10 p-3 text-sm text-rose-300">{error}</p>}
+						{message && <p role="status" className="rounded-lg border border-emerald-400/20 bg-emerald-400/10 p-3 text-sm text-emerald-300">{message}</p>}
+					</form>
+					<p className="muted mt-7 text-center text-sm">
+						{signup ? "Already have an account? " : "New to StudyMate? "}
+						<Link className="font-semibold text-blue-300 hover:text-blue-200" href={signup ? "/login" : "/signup"}>
+							{signup ? "Log in" : "Create an account"}
+						</Link>
+					</p>
+				</div>
+			</div>
+		</main>
+	);
 }
